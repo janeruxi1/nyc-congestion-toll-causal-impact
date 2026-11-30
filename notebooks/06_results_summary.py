@@ -70,7 +70,7 @@ table.style.format({"effect": "{:+.1%}", "low": "{:+.1%}", "high": "{:+.1%}"}, n
 # Every method that ignores the CBD's pre-existing decline finds a 3-7% drop,
 # and so does the no-toll placebo year. Every method that accounts for it
 # finds an effect within about ±2% of zero. None of them can rule out a
-# small effect: on fake toll dates the trend-adjusted DiD finds "effects" of
+# small effect: on placebo toll dates the trend-adjusted DiD finds "effects" of
 # about ±4% (notebook 03, section 4b), and the forecast's no-toll backtests
 # miss by up to ±1.4%.
 

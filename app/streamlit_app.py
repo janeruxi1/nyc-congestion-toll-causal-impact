@@ -5,7 +5,7 @@ Tabs:
     2. Trends                -- trips by area, the CBD's share, the event study, a zone map
     3. Explore a zone        -- one neighbourhood's trips, speed and fees before and after
     4. Forecast vs actual    -- the no-toll forecast with its backtest bands
-    5. Try a fake toll date  -- the same DiD on a date when nothing happened
+    5. Try a placebo toll date  -- the same DiD on a date when nothing happened
     6. How far can it bend?  -- HonestDiD sensitivity and the wild cluster bootstrap (notebook 07)
 
 Reads only the committed aggregates in data/processed and the results the
@@ -191,7 +191,7 @@ with st.expander("ℹ️ How to use this demo"):
    share of trips before the toll.
 3. **🔎 Explore a zone**: pick any neighbourhood and see its own trips, speed and fees.
 4. **🔮 Forecast vs actual**: the zone's trips against a forecast built only from pre-toll data.
-5. **🧪 Try a fake toll date**: run the same analysis on a date when nothing happened, to see how
+5. **🧪 Try a placebo toll date**: run the same analysis on a date when nothing happened, to see how
    much "effect" each method finds by chance.
 6. **📐 How far can it bend?**: how much the CBD's pre-toll trend would have to change before the
    answer changes (a HonestDiD sensitivity analysis), and a bootstrap check of the intervals.
@@ -202,7 +202,7 @@ how much more the CBD changed than a comparison area.
     )
 
 tab_answer, tab_trends, tab_zone, tab_fc, tab_fake, tab_bend = st.tabs(
-    ["🏁 The answer", "📈 Trends", "🔎 Explore a zone", "🔮 Forecast vs actual", "🧪 Try a fake toll date",
+    ["🏁 The answer", "📈 Trends", "🔎 Explore a zone", "🔮 Forecast vs actual", "🧪 Try a placebo toll date",
      "📐 How far can it bend?"])
 
 # =====================================================================
@@ -223,7 +223,7 @@ with tab_answer:
                    "break from it. Not distinguishable from zero.")
     k2.metric("Uber/Lyft trip speed", pct(summ["speed_uber"]), border=True,
               help=f"Yellow taxis: {pct(summ['speed_taxi'])}. Both are well beyond what the method finds "
-                   "on fake toll dates.")
+                   "on placebo toll dates.")
     k3.metric("Uber/Lyft driver pay per hour on a trip", pct(summ["pay_per_hour_uber"]), border=True,
               help="The same trips take less time, and pay is partly per trip.")
     k4.metric("Uber/Lyft shared-ride requests", pct(summ["shared_requests_uber"]), border=True,
@@ -265,29 +265,29 @@ with tab_answer:
         st.altair_chart((zero + rules + pts).properties(height=380), width="stretch")
         st.caption("Grey and brown: methods that ignore the pre-toll slide, and the no-toll year. Orange: "
                    "methods that account for it; all land near zero. None can rule out a small effect: on "
-                   f"fake toll dates the main method finds about ±{did['fake_dates']['trend_adjusted_rms']:.0%} "
+                   f"placebo toll dates the main method finds about ±{did['fake_dates']['trend_adjusted_rms']:.0%} "
                    "(see the 🧪 tab).")
     with right:
         st.markdown("**What the toll did change** (trend-adjusted, 2025)")
         show_all = st.toggle("Show every outcome tested", value=False, key="show_all_outcomes",
-                             help="Including the ones that move about as much on fake toll dates.")
+                             help="Including the ones that move about as much on placebo toll dates.")
         o = other[other["outcome"] != "Trips (main estimate)"].copy()
         if not show_all:
             o = o[o["clear"]]
         o["label"] = o["service"] + " · " + o["outcome"]
-        o["verdict"] = np.where(o["clear"], "Clearly beyond fake-date effects", "Not clearly beyond them")
+        o["verdict"] = np.where(o["clear"], "Clearly beyond placebo-date effects", "Not clearly beyond them")
         bars = alt.Chart(o).mark_bar().encode(
             y=alt.Y("label:N", sort=o["label"].tolist(), title=None,
                     axis=alt.Axis(labelLimit=330, labelOverlap=False)),
             x=alt.X("effect:Q", title="Change", axis=alt.Axis(format="+%")),
             color=alt.Color("verdict:N", title=None, legend=alt.Legend(orient="bottom", columns=1, labelLimit=400),
-                            scale=alt.Scale(domain=["Clearly beyond fake-date effects", "Not clearly beyond them"],
+                            scale=alt.Scale(domain=["Clearly beyond placebo-date effects", "Not clearly beyond them"],
                                             range=[COLORS["cbd"], "#CBD5E1"])),
             tooltip=["label", alt.Tooltip("effect:Q", format="+.1%"),
-                     alt.Tooltip("fake_rms:Q", format=".1%", title="Typical fake-date effect"),
-                     alt.Tooltip("placebo_2024:Q", format="+.1%", title="Fake January 2024 toll")])
+                     alt.Tooltip("fake_rms:Q", format=".1%", title="Typical placebo-date effect"),
+                     alt.Tooltip("placebo_2024:Q", format="+.1%", title="Placebo January 2024 toll")])
         st.altair_chart(bars.properties(height=330 if not show_all else 560), width="stretch")
-        st.caption("Each outcome counts only if it is at least twice what the same method finds on fake "
+        st.caption("Each outcome counts only if it is at least twice what the same method finds on placebo "
                    "toll dates. Turn on the switch to see the ones that did not pass (Uber/Lyft waits came "
                    "close).")
 
@@ -505,7 +505,7 @@ with tab_fc:
     )
 
 # =====================================================================
-# TAB 5 -- TRY A FAKE TOLL DATE
+# TAB 5 -- TRY A PLACEBO TOLL DATE
 # =====================================================================
 with tab_fake:
     st.markdown(
@@ -514,7 +514,7 @@ with tab_fake:
         "\"effect\" appears is what each method finds by chance or by trend."
     )
     mondays = pd.date_range("2023-07-03", "2024-01-01", freq="W-MON")
-    start = st.select_slider("Fake toll date", options=[d.date().isoformat() for d in mondays],
+    start = st.select_slider("Placebo toll date", options=[d.date().isoformat() for d in mondays],
                              value="2023-10-02", key="fake_start")
     with st.spinner("Fitting both models..."):
         r = fake_toll(start)
@@ -525,14 +525,14 @@ with tab_fake:
               help=f"95% CI {pct(r['trend_ci'][0])} to {pct(r['trend_ci'][1])}")
     f3.metric("Real toll, trend-adjusted", pct(did["main_trend_adjusted_year1"]["effect"]), border=True,
               help="The main estimate, for comparison.")
-    st.caption(f"Window: {r['weeks_before']} weeks before and {r['weeks_after']} weeks after the fake date.")
+    st.caption(f"Window: {r['weeks_before']} weeks before and {r['weeks_after']} weeks after the placebo date.")
 
     fd = pd.read_csv(METRICS / "did_fake_dates.csv", parse_dates=["fake_start"]).melt(
         id_vars="fake_start", var_name="model", value_name="effect")
     fd["model"] = fd["model"].map({"quick": "Quick DiD", "trend_adjusted": "Trend-adjusted DiD",
                                    "pre_trend_two_step": "Two-step (pre-toll trends only)"})
     fake_chart = alt.Chart(fd).mark_line(point=True).encode(
-        x=alt.X("fake_start:T", title="Fake toll date"),
+        x=alt.X("fake_start:T", title="Placebo toll date"),
         y=alt.Y("effect:Q", title="\"Effect\" found", axis=alt.Axis(format="+%")),
         color=alt.Color("model:N", title=None, legend=alt.Legend(orient="bottom", labelLimit=400),
                         scale=alt.Scale(domain=["Quick DiD", "Trend-adjusted DiD", "Two-step (pre-toll trends only)"],
@@ -541,10 +541,10 @@ with tab_fake:
     you = alt.Chart(pd.DataFrame({"x": [pd.Timestamp(start)]})).mark_rule(color="#111827", strokeDash=[3, 3]).encode(
         x="x:T")
     zero_line = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color="black").encode(y="y:Q")
-    st.markdown("**Seven fake dates, four weeks apart** (from notebook 03)")
+    st.markdown("**Seven placebo dates, four weeks apart** (from notebook 03)")
     st.altair_chart((zero_line + fake_chart + you).properties(height=280), width="stretch")
     st.info(
-        "The quick DiD finds a drop on every fake date: it reads the CBD's ongoing decline as an effect. "
+        "The quick DiD finds a drop on every placebo date: it reads the CBD's ongoing decline as an effect. "
         "The trend-adjusted DiD has no such bias but scatters by a few percent, so on its own it cannot "
         "rule out a small real effect. That is why the forecast and synthetic-control checks matter: "
         "all three land near zero for the real toll."

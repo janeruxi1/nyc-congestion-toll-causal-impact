@@ -12,11 +12,11 @@ same comparison a year earlier, with no toll, shows **−4.4%**. The CBD was alr
 of trips by about 4% a year before the toll.
 **What did change:** CBD trips got faster (Uber/Lyft **+5.0%**, yellow taxis **+4.4%**),
 Uber/Lyft driver pay per hour on a trip rose (**+2.7%**) and shared-ride requests fell
-(**−12.7%**), each well beyond what the same method finds on fake toll dates.
+(**−12.7%**), each well beyond what the same method finds on placebo toll dates.
 **Price sensitivity:** the fee added **4.3%** to the price of a CBD trip; the forecast check
 rules out a price elasticity much stronger than **−0.5**. Riders paid **$148.7M** in per-trip
 CBD fees in 2025.
-**Caveat:** observational data, and no method can rule out a small effect. Run on seven fake
+**Caveat:** observational data, and no method can rule out a small effect. Run on seven placebo
 toll dates in 2023, the main method finds "effects" of typically ±4.3%; the forecast's no-toll
 backtests miss by up to ±1.4%. So the claim is "no detectable effect", not "exactly zero". A
 decline in early 2026 (−3.6%) looks Manhattan-wide in the forecast check; it is flagged to
@@ -69,7 +69,7 @@ paid (38 zones; 6 zones on the 60th Street border are left out as a "donut"). Se
 |---|---|---|
 | [01 Data audit](../notebooks/01_data_audit.ipynb) | Can the records be trusted? Which zones are tolled? | Row-level cleaning audit, fee-share test per zone, through-trip contamination of the controls |
 | [02 Trends](../notebooks/02_trends.ipynb) | What does the raw data show? | Growth by area and service, CBD share of trips, change by hour |
-| [03 Difference-in-differences](../notebooks/03_difference_in_differences.ipynb) | Did the toll reduce trips? | Two-way fixed effects (zone, week), zone-clustered SEs, placebo year, event study, **zone-specific trends** (whole-window and pre-toll-only two-step), seven fake toll dates, robustness grid, effects on speed / waits / fares / pay / shared rides / time of day, the fee's share of the fare |
+| [03 Difference-in-differences](../notebooks/03_difference_in_differences.ipynb) | Did the toll reduce trips? | Two-way fixed effects (zone, week), zone-clustered SEs, placebo year, event study, **zone-specific trends** (whole-window and pre-toll-only two-step), seven placebo toll dates, robustness grid, effects on speed / waits / fares / pay / shared rides / time of day, the fee's share of the fare |
 | [04 Forecast counterfactual](../notebooks/04_forecast_counterfactual.ipynb) | What would 2025 have looked like without the toll? | Seasonal naive vs regression vs LightGBM on residuals, four rolling-origin backtests with no-toll test periods, 80/95% intervals, gaps net of backtest bias |
 | [05 Synthetic control](../notebooks/05_synthetic_control.ipynb) | Does a weighted twin of the CBD agree? | Constrained least squares over 186 donor zones, standard and trend-adjusted, placebo-in-space p-values |
 | [06 Results summary](../notebooks/06_results_summary.ipynb) | Do the methods agree? How price-sensitive is demand? | Side-by-side estimates, price-elasticity bounds, the summary figure |
@@ -82,14 +82,14 @@ paid (38 zones; 6 zones on the 60th Street border are left out as a "donut"). Se
 | DiD, 2025 vs 2024 | No | −2.6% (−4.0% to −1.2%) |
 | DiD, 2024 vs 2023 (**no toll**: placebo) | No | −4.4% (−5.3% to −3.5%) |
 | Synthetic control, standard | No | −6.7% (placebo p = 0.18) |
-| **DiD with zone trends (main)** | Yes | **+1.0% (−0.3% to +2.3%)**; fake dates: typical ±4.3% |
+| **DiD with zone trends (main)** | Yes | **+1.0% (−0.3% to +2.3%)**; placebo dates: typical ±4.3% |
 | DiD, zone trends from pre-toll weeks only (two-step) | Yes | +1.2% |
 | Forecast: CBD vs its own forecast | Yes | −0.7% (no-toll backtests: ±1.4%); +0.3% net of backtest bias |
 | Forecast: CBD gap minus Manhattan gap | Yes | +2.3%; +1.3% net of backtest bias |
 | Synthetic control, trend-adjusted | Yes | +0.3% (placebo p = 0.93) |
 
 The pattern is the point: **every estimate that ignores the trend is negative, and so is the
-no-toll placebo year; every estimate that accounts for it sits near zero.** On fake toll dates
+no-toll placebo year; every estimate that accounts for it sits near zero.** On placebo toll dates
 in 2023 the quick DiD finds a drop every time (−5.2% to −7.1%); the trend-adjusted DiD has no
 such bias but scatters (−5.6% to +7.9%), which is why the forecast and synthetic control checks
 matter.
@@ -135,7 +135,7 @@ toll rises from $9 to $12 in 2028.
 * **🔎 Explore a zone:** pick any busy neighbourhood and see its own trips, speed, fee share and
   shared rides before and after the toll, against its area
 * **🔮 Forecast vs actual:** the no-toll forecast with its bands, week by week
-* **🧪 Try a fake toll date:** run the same DiD on any Monday from July 2023 to January 2024 and see how
+* **🧪 Try a placebo toll date:** run the same DiD on any Monday from July 2023 to January 2024 and see how
   much "effect" each design finds when nothing happened
 * **📐 How far can it bend?:** a slider for how much the pre-toll trend may bend; the HonestDiD
   intervals for years 1 and 2 are recomputed live, next to the wild cluster bootstrap results
@@ -188,7 +188,7 @@ files.
 ## Limitations
 
 * **Observational.** There is no randomized control group. The main estimate assumes each zone
-  would have kept its 2023–2024 trend; on fake toll dates this produces "effects" of typically
+  would have kept its 2023–2024 trend; on placebo toll dates this produces "effects" of typically
   ±4%, much wider than the formal confidence interval. The three methods agreeing near zero is
   stronger evidence than any one interval, and notebook 07 states how large a bend in the trend
   would be needed to change the answer.

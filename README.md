@@ -19,7 +19,7 @@ and three causal methods that check each other. CI checks every number below aga
   earlier, with no toll, shows **−4.4%**: the zone was already losing about 4% of its share of trips a year.
 - **What did change:** trips got faster (Uber/Lyft **+5.0%**, yellow taxis **+4.4%**), Uber/Lyft driver pay
   per hour on a trip rose **+2.7%**, and shared-ride requests fell **−12.7%**, each well beyond what the same
-  method finds on fake toll dates.
+  method finds on placebo toll dates.
 - **For an operator:** treat the fee as a pass-through and don't fund promotions to offset it; shared rides
   are the one targeted offer worth testing.
 
@@ -35,7 +35,7 @@ toll, trips stay close to it. Drawn from the recorded results by `scripts/make_r
 |---|---|---|
 | Data audit | 168 monthly files reduced with DuckDB; cleaning audit; tolled zones derived from the fee trips paid | [01](notebooks/01_data_audit.ipynb) |
 | Trends | Growth by area and service; the toll zone's share of trips against its pre-toll trend | [02](notebooks/02_trends.ipynb) |
-| Difference-in-differences | Zone and week fixed effects, zone-specific trends, event study, placebo year, seven fake toll dates, other outcomes | [03](notebooks/03_difference_in_differences.ipynb) |
+| Difference-in-differences | Zone and week fixed effects, zone-specific trends, event study, placebo year, seven placebo toll dates, other outcomes | [03](notebooks/03_difference_in_differences.ipynb) |
 | Forecast counterfactual | Seasonal naive vs regression vs LightGBM, rolling-origin backtests with no-toll periods | [04](notebooks/04_forecast_counterfactual.ipynb) |
 | Synthetic control | Constrained least squares over donor zones, standard and trend-adjusted, placebo-in-space p-values | [05](notebooks/05_synthetic_control.ipynb) |
 | Robust inference | Wild cluster bootstrap; HonestDiD sensitivity to a bending trend, with break-down points | [07](notebooks/07_robust_inference.ipynb) |
@@ -44,8 +44,8 @@ toll, trips stay close to it. Drawn from the recorded results by `scripts/make_r
 ![Key results at a glance](reports/figures/00_readme_summary.png)
 
 *Left: the toll's effect on trips by method, with 95% intervals; grey methods ignore the pre-toll decline.
-Middle: outcomes that did change; the grey band is the typical "effect" the same method finds on fake toll
-dates. Right: the quick comparison finds a drop on every fake 2023 toll date.*
+Middle: outcomes that did change; the grey band is the typical "effect" the same method finds on placebo toll
+dates. Right: the quick comparison finds a drop on every placebo 2023 toll date.*
 
 ## Data
 
@@ -56,7 +56,7 @@ fresh clone. See [`data/README.md`](data/README.md).
 
 ## Limits
 
-- **Observational:** no randomized control group. On fake toll dates the main method finds "effects" of
+- **Observational:** no randomized control group. On placebo toll dates the main method finds "effects" of
   typically ±4%, so the claim is "no detectable effect", not "exactly zero".
 - **Trips, not demand:** faster trips let the same drivers serve more rides, which could hide a small drop in
   rider demand; unfulfilled requests are not in the data.

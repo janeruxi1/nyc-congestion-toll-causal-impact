@@ -102,9 +102,9 @@ for j, (col, lab, c) in enumerate((("quick", "Quick 2-year\ncomparison", GREY),
 ax.axhline(0, color=MUTED, lw=1)
 ax.set_xticks([0, 1], ["Quick 2-year\ncomparison", "With zone\ntrends"])
 ax.set_xlim(-0.6, 1.6)
-ax.set_ylabel("\"effect\" found on a fake 2023 toll date (%)")
+ax.set_ylabel("\"effect\" found on a placebo 2023 toll date (%)")
 ax.grid(axis="x", visible=False)
-ax.set_title(f"3 · On {len(fake)} fake toll dates the quick\nmethod finds a \"drop\" every time")
+ax.set_title(f"3 · On {len(fake)} placebo toll dates the quick\nmethod finds a \"drop\" every time")
 
 save(fig, ROOT / "reports" / "figures" / "00_readme_summary.png")
 

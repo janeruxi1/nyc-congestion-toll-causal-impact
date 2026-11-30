@@ -121,7 +121,7 @@ which does not fit a fee that is the same at all hours.
 3. **Event study** in quarterly bins: the pre-toll gap slopes down in a straight line, and 2025
    continues that line. Parallel trends fail, so a plain DiD is not credible here.
 4. **Main estimate: every zone gets its own linear trend.** +1.0% (95% CI −0.3% to +2.3%).
-5. **Fake toll dates.** The same models run on seven pretend start dates in 2023 (pre-toll data
+5. **Placebo toll dates.** The same models run on seven pretend start dates in 2023 (pre-toll data
    only). The quick DiD finds a drop every time (−7.1% to −5.2%). The trend-adjusted DiD has no
    such bias but scatters from −5.6% to +7.9% (typical size ±4.3%). This is the honest noise level,
    much wider than the formal interval.
@@ -132,19 +132,19 @@ which does not fit a fee that is the same at all hours.
    2022, and a **within-origin** design (from the same Manhattan zones, trips into the CBD against
    trips elsewhere, which cancels anything that hits a neighbourhood as a whole). All
    trend-adjusted versions sit between −1.3% and +1.2%.
-8. **Other outcomes**, each judged against its own fake-date noise: Uber/Lyft trip speed +5.0%,
+8. **Other outcomes**, each judged against its own placebo-date noise: Uber/Lyft trip speed +5.0%,
    taxi speed +4.4%, Uber/Lyft driver pay per hour on trip +2.7% and **shared-ride requests −12.7%**
    all clear the bar. Waits (−5.7%) are suggestive only; trip duration and fare fell, but by about
-   as much around a fake toll, so they are not credited. Uber/Lyft trips at peak and overnight hours
+   as much around a placebo toll, so they are not credited. Uber/Lyft trips at peak and overnight hours
    show no clear change.
 9. **Price exposure:** the fee is 4.3% of the fare on a CBD trip, for taxis and Uber/Lyft alike.
 
 **Objections and answers.**
 * "Zone-specific trends can soak up the effect." Checked with the two-step version (+1.2%) and in
   `tests/test_methods.py`, which plants an effect that grows over time.
-* "Your interval is too narrow." Agreed; the fake-date check replaces it as the guide to noise.
+* "Your interval is too narrow." Agreed; the placebo-date check replaces it as the guide to noise.
 * "Shared rides fell everywhere." The estimate is relative to the rest of Manhattan and net of each
-  zone's trend, and it clears both fake-date checks.
+  zone's trend, and it clears both placebo-date checks.
 
 ---
 
@@ -245,7 +245,7 @@ better supply.
 **What was built** (`app/streamlit_app.py`, six tabs):
 * **The answer:** the result in four numbers (trips, speed, driver pay per hour, shared rides), why a
   quick before/after comparison misleads, every method side by side, the outcomes that clear the
-  fake-date bar (a switch shows the ones that do not), and the pricing view (fee share, elasticity
+  placebo-date bar (a switch shows the ones that do not), and the pricing view (fee share, elasticity
   bound, fees paid).
 * **Trends:** trips by area and service, the CBD's share against its extended pre-toll trend, the
   event study, and a map of the 2025 change by pickup zone.
@@ -253,14 +253,14 @@ better supply.
   after the toll, against its area and the rest of Manhattan. Labelled as plain before/after
   numbers, so a reader does not mistake them for causal estimates.
 * **Forecast vs actual:** weekly trips against the no-toll forecast and its backtest bands.
-* **Try a fake toll date:** reruns both DiD designs live on any Monday from July 2023 to January 2024.
+* **Try a placebo toll date:** reruns both DiD designs live on any Monday from July 2023 to January 2024.
 * **How far can it bend?** (added with notebook 07): a slider for the allowed bend in the pre-toll
   trend recomputes the HonestDiD intervals live; the wild cluster bootstrap table sits below.
 
 **Decisions.** The app reads only committed aggregates and the metrics the notebooks wrote, and calls
 the same tested functions, so it cannot drift from the analysis. Every chart has a one-line caption
 saying what to look at. `tests/test_app_smoke.py` runs it headless, checks the headline against the
-recorded metrics, reproduces a notebook fake-date result, and exercises the zone explorer for a
+recorded metrics, reproduces a notebook placebo-date result, and exercises the zone explorer for a
 toll-zone, a Manhattan and an outer-borough zone under every service.
 
 **Deployment.** Streamlit Community Cloud from the repository (main file `app/streamlit_app.py`,
@@ -271,14 +271,14 @@ Python 3.12, no secrets); steps in the README.
 ## Phase 10 · Review: what was strengthened, and what is left
 
 **Strengthened after the first full draft.**
-1. *Noise, measured honestly.* A single fake-2024 placebo suggested ±2%; seven fake dates showed
+1. *Noise, measured honestly.* A single 2024 placebo suggested ±2%; seven placebo dates showed
    about ±4%. The headline changed from "no effect larger than 2–3%" to "no detectable effect".
 2. *Trend leakage.* Added the two-step DiD with pre-toll trends only (+1.2%) and a test that plants
    a growing effect.
 3. *Forecast noise.* Two backtests became four, and the 2025 gaps are now also shown net of the
    model's no-toll bias.
-4. *Clear-effect rule.* An outcome counts only if it is at least twice both its typical fake-date
-   effect and its fake-2024 effect. Waits were downgraded to suggestive under this rule.
+4. *Clear-effect rule.* An outcome counts only if it is at least twice both its typical placebo-date
+   effect and its placebo-2024 effect. Waits were downgraded to suggestive under this rule.
 5. *New outcomes:* shared-ride requests (a clear effect, consistent in direction with the earlier
    study) and trips by time of day (no clear change).
 6. *Business translation:* the fee's share of the fare and the implied bound on price elasticity.

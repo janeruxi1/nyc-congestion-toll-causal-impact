@@ -16,7 +16,7 @@ counterfactual and synthetic control.
 shows −4.4%: the CBD was already losing share. Accounting for that trend, the year-one effect is
 **+1.0% (95% CI −0.3% to +2.3%)**, and the three trend-aware methods span −0.7% to +2.3%. Trips got
 faster (+5.0% Uber/Lyft, +4.4% taxi), Uber/Lyft driver pay per hour on a trip rose (+2.7%) and
-shared-ride requests fell (−12.7%). No method can rule out a small effect on trips: on seven fake
+shared-ride requests fell (−12.7%). No method can rule out a small effect on trips: on seven placebo
 toll dates the main method finds "effects" of typically ±4.3%. The fee added 4.3% to the price of a
 CBD trip, and the forecast check rules out a price elasticity much stronger than −0.5.
 
@@ -28,7 +28,7 @@ CBD trip, and the forecast check rules out a price elasticity much stronger than
 | CBD zones | 38 zones derived from the fee: same-zone trips pay 90–100% of the time inside, at most 3.5% outside; 6 border zones excluded | `scripts/derive_cbd_zones.py`, notebook 01 |
 | Contamination check | 4.8% of rest-of-Manhattan and 1.1% of outer-borough comparison trips pass through the zone and pay | notebook 01 |
 | Trends | CBD share falling about 4.1% a year against the rest of Manhattan (6.1% against the outer boroughs) in 2023–2024 | notebook 02 |
-| Difference-in-differences | Zone and week fixed effects, zone-clustered SEs, trips-weighted; placebo year; event study; zone-specific trends (whole window, and a two-step version with pre-toll trends only); seven fake toll dates | `src/congestion/did.py`, notebook 03 |
+| Difference-in-differences | Zone and week fixed effects, zone-clustered SEs, trips-weighted; placebo year; event study; zone-specific trends (whole window, and a two-step version with pre-toll trends only); seven placebo toll dates | `src/congestion/did.py`, notebook 03 |
 | Forecast | Seasonal naive, regression with weather and holidays, and LightGBM on the regression's residuals; four rolling-origin backtests with no toll; gaps net of backtest bias | `src/congestion/forecast.py`, notebook 04 |
 | Synthetic control | 186 donor zones, non-negative weights, standard and trend-adjusted, placebo in space | `src/congestion/synth.py`, notebook 05 |
 | Summary | Methods side by side, price-elasticity bounds, hero figure | notebook 06 |
@@ -44,9 +44,9 @@ CBD trip, and the forecast check rules out a price elasticity much stronger than
 | DiD 2024 vs 2023 (no toll, placebo) | −4.4% (−5.3% to −3.5%) | 03 |
 | **DiD with zone trends, year 1 (main)** | **+1.0% (−0.3% to +2.3%)** | 03 |
 | Two-step: zone trends from pre-toll weeks only | +1.2% | 03 |
-| Same method on a fake January 2024 toll | +2.0% | 03 |
-| Seven fake toll dates (Jul 2023 – Jan 2024): quick DiD | −5.2% to −7.1% | 03 |
-| Seven fake toll dates: trend-adjusted DiD | −5.6% to +7.9% (typical ±4.3%) | 03 |
+| Same method on a placebo January 2024 toll | +2.0% | 03 |
+| Seven placebo toll dates (Jul 2023 – Jan 2024): quick DiD | −5.2% to −7.1% | 03 |
+| Seven placebo toll dates: trend-adjusted DiD | −5.6% to +7.9% (typical ±4.3%) | 03 |
 | Robustness grid (services, comparison groups, weights, within-origin) | −1.3% to +1.2% | 03 |
 | Year 2 (Jan–Aug 2026), zone trends | −3.6% (−6.0% to −1.1%) | 03 |
 | Forecast: CBD vs its own forecast, 2025 | −0.7% | 04 |
@@ -61,7 +61,7 @@ CBD trip, and the forecast check rules out a price elasticity much stronger than
 | HonestDiD: bend needed before a −5% drop fits the interval | 131% of the pre-toll slope | 07 |
 | HonestDiD, year 2 (Jan–Aug 2026), M = 0 | −0.6% (−2.8% to +1.6%) | 07 |
 
-## Other outcomes (trend-adjusted DiD, year 1, each at least twice its fake-date effects)
+## Other outcomes (trend-adjusted DiD, year 1, each at least twice its placebo-date effects)
 
 | Outcome | Change | Notebook |
 |---|---|---|
@@ -71,8 +71,8 @@ CBD trip, and the forecast check rules out a price elasticity much stronger than
 | Uber/Lyft shared-ride requests | −12.7% | 03 |
 | CBD fees paid by taxi and ride-hail riders, 2025 | $148.7M | 01 |
 
-Uber/Lyft waits changed by −5.7%, but move almost as much on fake dates (suggestive only). Trip duration and
-fare per trip also fell, but by about as much around a fake January 2024 toll, so they are not
+Uber/Lyft waits changed by −5.7%, but move almost as much on placebo dates (suggestive only). Trip duration and
+fare per trip also fell, but by about as much around a placebo January 2024 toll, so they are not
 attributed to the toll. Uber/Lyft trips at car-toll peak hours and overnight show no clear change.
 
 ## Price sensitivity (notebook 06)
@@ -82,7 +82,7 @@ attributed to the toll. Uber/Lyft trips at car-toll peak hours and overnight sho
 | Fee as a share of the fare, CBD trips, 2025 | 4.3% |
 | Lowest trip change the forecast check allows (−0.7% − 1.4%) | −2.1% |
 | Implied bound on the price elasticity | about −0.5 |
-| Same bound from the DiD alone (effect − 2 × fake-date noise) | about −1.9 |
+| Same bound from the DiD alone (effect − 2 × placebo-date noise) | about −1.9 |
 
 ## Reading order
 

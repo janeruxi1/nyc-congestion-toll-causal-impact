@@ -36,7 +36,7 @@
    builds up during 2025) gives +1.2%, and the forecast check, net of its small bias in no-toll
    backtests, gives +0.3%.
 
-   None of these can rule out a small effect. Run on seven fake toll dates in 2023, the main
+   None of these can rule out a small effect. Run on seven placebo toll dates in 2023, the main
    method finds "effects" of typically ±4%; the forecast misses by up to ±1.4% in no-toll
    backtests. The honest reading is **no detectable effect**, with three methods that fail in
    different ways all landing near zero.
@@ -47,7 +47,7 @@
    drop: a drop of 5% or more stays ruled out unless the CBD's relative decline sped up by more than
    131% of its pre-toll pace in exactly the toll year, for reasons other than the toll.
 3. **The toll changed how trips run and which rides people take, not how many trips there are.** Measured the same way, each at least
-   twice the size of what the method finds on fake toll dates:
+   twice the size of what the method finds on placebo toll dates:
 
 | Outcome (trips starting in the CBD) | Change |
 |---|---|
@@ -56,7 +56,7 @@
 | Uber/Lyft driver pay per hour on trip | +2.7% |
 | Uber/Lyft shared-ride requests | −12.7% |
 
-   Uber/Lyft waits also fell (−5.7%), but that outcome moves almost as much on fake dates, so it
+   Uber/Lyft waits also fell (−5.7%), but that outcome moves almost as much on placebo dates, so it
    is suggestive only.
 4. **Demand in the zone is not very price-sensitive.** The fee raised the price of a CBD trip by
    4.3%. The forecast check, the tightest of the methods, puts trips no lower than −2.1%, which rules

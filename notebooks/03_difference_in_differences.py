@@ -13,7 +13,7 @@
 # 2. The same comparison one year earlier, when there was no toll.
 # 3. An event study that shows the whole path.
 # 4. The main estimate, which allows every zone its own trend, and (4b) how
-#    much "effect" it finds on fake toll dates.
+#    much "effect" it finds on placebo toll dates.
 # 5. Robustness: services, comparison groups, weighting, a within-origin design.
 # 6. What else changed: trip speed, waits, fares, driver pay, shared rides, time of day.
 # 7. How much the fee raised the price of a CBD trip.
@@ -23,7 +23,7 @@
 # | | |
 # |---|---|
 # | **Question** | Did the toll reduce taxi and ride-hail trips starting in the toll zone, compared with the rest of Manhattan? |
-# | **Answer** | No detectable effect on trips in year one: +1.0% (95% CI −0.3% to +2.3%) once each zone's pre-toll trend is allowed for. The quick comparison without trends finds a drop, but it finds a similar drop on fake toll dates too. What did change: trips got faster (+5%), drivers earned more per hour (+2.7%) and shared rides fell (−12.7%). |
+# | **Answer** | No detectable effect on trips in year one: +1.0% (95% CI −0.3% to +2.3%) once each zone's pre-toll trend is allowed for. The quick comparison without trends finds a drop, but it finds a similar drop on placebo toll dates too. What did change: trips got faster (+5%), drivers earned more per hour (+2.7%) and shared rides fell (−12.7%). |
 # | **Next** | [Notebook 04](04_forecast_counterfactual.ipynb) checks the answer with a forecast. |
 
 # %%
@@ -176,7 +176,7 @@ print("Placebo 2024, trend-adjusted:", fmt(r_pl_trend))
 # Run both designs on pre-toll data only, pretending the toll started on
 # each of seven dates four weeks apart (July 2023 to January 2024). Each run
 # uses data from July 2022 (after the post-pandemic rebound) to 51 weeks
-# after its fake date, all before the real toll. A method that works should
+# after its placebo date, all before the real toll. A method that works should
 # find about zero every time.
 
 # %%
@@ -213,9 +213,9 @@ save(fig, "03_fake_dates.png")
 plt.show()
 
 # %% [markdown]
-# The quick design finds a 5-7% "drop" on every fake date: it reads the
+# The quick design finds a 5-7% "drop" on every placebo date: it reads the
 # CBD's ongoing decline as an effect. The trend-adjusted design has no
-# such bias, but it is noisy: its fake effects range from about −6% to +8%,
+# such bias, but it is noisy: its placebo effects range from about −6% to +8%,
 # with a typical size of about 4%, much wider than the formal confidence
 # interval. (These runs have a shorter pre-period than the main estimate,
 # so they likely overstate its noise somewhat.)
@@ -224,7 +224,7 @@ plt.show()
 # toll year included, so an effect that builds up over the year could be
 # partly absorbed into the trend. The **two-step** variant (third column)
 # fits each zone's trend on pre-toll weeks only and extends it forward; on
-# the real toll it gives a similar answer (section 5), and on fake dates it
+# the real toll it gives a similar answer (section 5), and on placebo dates it
 # is no less noisy.
 #
 # So the honest reading of section 4 is **no detectable effect on trips**,
@@ -320,10 +320,10 @@ plt.show()
 # ## 6. What else changed?
 #
 # Same trend-adjusted design (CBD zones against the rest of Manhattan), now
-# on per-trip outcomes, each run on the same seven fake dates as in 4b and
-# on the fake January 2024 toll. An effect only counts if its CI excludes
-# zero and it is at least twice the size of both: the typical fake-date
-# effect and the fake-2024 effect for that outcome. These outcomes average
+# on per-trip outcomes, each run on the same seven placebo dates as in 4b and
+# on the placebo January 2024 toll. An effect only counts if its CI excludes
+# zero and it is at least twice the size of both: the typical placebo-date
+# effect and the placebo-2024 effect for that outcome. These outcomes average
 # over all trips from a zone, so comparison zones include their trips into
 # the CBD (about a quarter of them), which biases estimates toward zero.
 
@@ -413,9 +413,9 @@ plt.show()
 # the toll did not visibly shift ride-hail demand between times of day.
 #
 # Uber/Lyft **waits** fell about 6%, which fits faster traffic, but this
-# outcome is noisy on fake dates too, so it is reported as suggestive.
+# outcome is noisy on placebo dates too, so it is reported as suggestive.
 # Trip duration and fare per trip also fell, but they fell almost as much
-# around the fake January 2024 toll, so they are not attributed to the toll.
+# around the placebo January 2024 toll, so they are not attributed to the toll.
 
 # %% [markdown]
 # ## 7. How much did the fee raise the price of a CBD trip?
