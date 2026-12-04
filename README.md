@@ -72,6 +72,22 @@ fresh clone. See [`data/README.md`](data/README.md).
   rider demand; unfulfilled requests are not in the data.
 - **Year 2 is fragile:** an early-2026 decline looks Manhattan-wide and is flagged to watch, not attributed to the toll.
 
+## Decisions I made
+
+- **Three methods with different weaknesses, not one.** I used difference-in-differences, a forecast
+  counterfactual and synthetic control rather than a single DiD, because no observational method is
+  convincing alone and each one fails in a different way.
+- **I let the pre-toll trend overturn the easy headline.** The quick 2025-vs-2024 comparison gave a clean
+  −2.6%. I dropped it once the same comparison a year earlier, with no toll, showed −4.4%, and made
+  zone-specific trends the main model, with a two-step version so the trend cannot absorb the effect.
+- **Placebo dates, not the formal interval, set the noise level.** One placebo year suggested ±2%; seven
+  placebo dates showed about ±4%, so I changed the claim from "no effect larger than 2-3%" to "no
+  detectable effect".
+- **The toll zone came from the data, not a map.** I kept the 38 zones where trips actually paid the fee
+  and left the six border zones out instead of guessing which side they belong to.
+- **What I would do differently:** measure rider demand, not only completed trips (faster trips can hide a
+  small drop in riders), and add the MTA's vehicle-entry counts as a supply check.
+
 <details>
 <summary><b>Run it</b></summary>
 
