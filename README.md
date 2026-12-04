@@ -6,6 +6,10 @@
 
 **[Decision memo](reports/decision_memo.md)** · **[Live demo](https://janeruxi1-nyc-congestion-toll-causal-impact.streamlit.app/)** · **[One-page summary](reports/PROJECT_SUMMARY.md)** · **[Full results](docs/results.md)** · **[Phase by phase](docs/PHASES.md)**
 
+> **Question:** Did New York's January 2025 congestion toll cut taxi and Uber/Lyft trips in the zone?<br>
+> **Answer:** No detectable effect in year one: **+1.0%** (95% CI −0.3% to +2.3%), so operators should treat the fee as a pass-through.<br>
+> **Why trust it:** 1.3 billion real trips, three causal methods that check each other, seven placebo toll dates and a HonestDiD sensitivity analysis.
+
 On 5 January 2025 New York began charging vehicles that enter Manhattan below 60th Street, the first
 congestion toll in the US; taxi riders pay $0.75 per trip in the zone and Uber/Lyft riders $1.50. Did that
 cut trips? This study uses every TLC trip record from January 2022 to August 2026 (1,288,695,819 trips kept)
@@ -46,6 +50,12 @@ toll, trips stay close to it. Drawn from the recorded results by `scripts/make_r
 *Left: the toll's effect on trips by method, with 95% intervals; grey methods ignore the pre-toll decline.
 Middle: outcomes that did change; the grey band is the typical "effect" the same method finds on placebo toll
 dates. Right: the quick comparison finds a drop on every placebo 2023 toll date.*
+
+## Live demo
+
+[![The live demo](reports/figures/00_demo_screenshot.png)](https://janeruxi1-nyc-congestion-toll-causal-impact.streamlit.app/)
+
+*A still of the [live demo](https://janeruxi1-nyc-congestion-toll-causal-impact.streamlit.app/). The app sleeps after a few idle days; if it does, click "Yes, get this app back up" and it is ready in about a minute.*
 
 ## Data
 
